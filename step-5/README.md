@@ -13,7 +13,7 @@ Deployment Azure SQL Server i SQL Database z hasłem administratora pobieranym z
 ## Wymagania
 ⚠️ **Przed rozpoczęciem upewnij się że:**
 1. Step-4 został wdrożony (Key Vault z sekretami)
-2. W Key Vault istnieje sekret `sql-admin-password`
+2. W Key Vault istnieje sekret `database-password`
 3. Masz uprawnienia RBAC do odczytu sekretów z Key Vault
 
 ## Struktura
@@ -69,6 +69,15 @@ az deployment sub create \
   --parameters main.dev.bicepparam
 ```
 
+**PowerShell:**
+```powershell
+az deployment sub create `
+  --name "sub-step5-dev-$(Get-Date -Format 'yyyyMMddHHmmss')" `
+  --location polandcentral `
+  --template-file main.bicep `
+  --parameters main.dev.bicepparam
+```
+
 ## Key Vault Integration (Bicep)
 
 ### Existing + getSecret()
@@ -121,6 +130,6 @@ az sql server firewall-rule create \
 # Utwórz sekret z hasłem SQL
 az keyvault secret set \
   --vault-name kv-workshop-step4-dev-001 \
-  --name sql-admin-password \
+  --name database-password \
   --value "TwojeSuper$ecretneHaslo123!"
 ```
